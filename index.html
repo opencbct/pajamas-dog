@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PajamasDog</title><meta name="robots" content="noindex">
+<link rel="canonical" href="https://pajamasdog.com/">
+<script>
+// pajamas.dog = short address for pajamasdog.com (11-26). Short paths for SNS / QR codes:
+var SHORT = { '': '/', 'show': '/show.html', 'fashion': '/show.html', 'shop': '/#shop', 'help': '/help.html', 'cancel': '/help.html',
+  'returns': '/returns.html', 'card': '/card.html', 'gallery': '/gallery.html', 'tryon': '/tryon.html', 'studio': '/studio.html' };
+(function(){
+  var p = location.pathname.replace(/^\/+|\/+$/g, ''), q = location.search, h = location.hash, to;
+  var m = p.match(/^p\/([\w-]+)$/);                        // pajamas.dog/p/pd-01 -> product page
+  if (m) to = '/product.html?id=' + encodeURIComponent(m[1]);
+  else if (SHORT.hasOwnProperty(p.toLowerCase())) to = SHORT[p.toLowerCase()];
+  else to = '/' + p;                                        // anything else: same path on pajamasdog.com
+  var url = 'https://pajamasdog.com' + to + (to.indexOf('?') >= 0 && q ? '&' + q.slice(1) : q) + (to.indexOf('#') >= 0 ? '' : h);
+  location.replace(url);
+})();
+</script>
+<meta http-equiv="refresh" content="2;url=https://pajamasdog.com/">
+</head><body style="background:#15131c;color:#fff;font-family:sans-serif;text-align:center;padding-top:20vh">
+<a href="https://pajamasdog.com/" style="color:#7fd6f0">pajamasdog.com</a></body></html>
